@@ -31,9 +31,9 @@ class TransactionViewSet(viewsets.ModelViewSet):
     permission_classes = [permissions.IsAuthenticated]
 
     def get_queryset(self):
-        return Transaction.object.filter(
-            Q(credit_user = self.request.user) |
-            Q(deposit_user = self.request.user)
+        return Transaction.objects.filter(
+            Q(credit__user = self.request.user) |
+            Q(deposit__user = self.request.user)
         )
     
     
