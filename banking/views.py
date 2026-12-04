@@ -1,11 +1,11 @@
 from django.db.models import Q
 from rest_framework import viewsets, permissions
 from .models import Credit, Deposit, Transaction
-from .serializers import CreditSerializer, DepositSeriallizer, TransactionSeriallizer
+from .serializers import CreditSeriallizer, DepositSeriallizer, TransactionSeriallizer
 
 class CreditViewSet(viewsets.ModelViewSet):
     queryset = Credit.objects.all()
-    serializer_class = CreditSerializer
+    serializer_class = CreditSeriallizer
     permission_classes = [permissions.IsAuthenticated]
 
     def get_queryset(self):
@@ -15,7 +15,7 @@ class CreditViewSet(viewsets.ModelViewSet):
         serializer.save(user=self.request.user)
 
 class DepositViewSet(viewsets.ModelViewSet):
-    queryset = Credit.objects.all()
+    queryset = Deposit.objects.all()
     serializer_class = DepositSeriallizer
     permission_classes = [permissions.IsAuthenticated]
 
@@ -26,7 +26,7 @@ class DepositViewSet(viewsets.ModelViewSet):
         serializer.save(user = self.request.user)
 
 class TransactionViewSet(viewsets.ModelViewSet):
-    queryset = Credit.objects.all()
+    queryset = Transaction.objects.all()
     serializer_class = TransactionSeriallizer
     permission_classes = [permissions.IsAuthenticated]
 

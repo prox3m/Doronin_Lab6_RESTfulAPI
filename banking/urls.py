@@ -3,7 +3,7 @@ from .views import CreditViewSet, DepositViewSet, TransactionViewSet
 
 router = DefaultRouter()
 router.register(r'credits', CreditViewSet, basename='credit')
-router.register(r'deposit', DepositViewSet, basename='deposit')
-router.register(r'transaction', TransactionViewSet, basename='transaction')
+router.register(r'deposits', DepositViewSet, basename='deposit')
+router.register(r'transactions', TransactionViewSet, basename='transaction')
 
 urlpatterns = router.urls
